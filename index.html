@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090e1a">
+  <meta name="description" content="Chess Puzzle Arena — focused chess tactics training with mentor-led puzzle management.">
+  <title>Chess Puzzle Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">♞</span><span>CHESS<span class="brand-accent"> ARENA</span><small>PUZZLE TRAINING</small></span></a><div class="top-actions"><span id="user-badge" class="solo-tag">SOLO TRAINING</span><button id="logout-button" class="btn secondary hidden">Switch profile</button></div></header>
+  <main>
+    <section id="auth-view" class="auth-layout">
+      <div class="auth-intro"><p class="eyebrow">THINK. FIND. CONQUER.</p><h1>Train your <span>tactics.</span></h1><p class="subhead">Pick a profile, solve puzzles, track your progress. Everything is saved in this browser.</p><div class="auth-points"><span>♟ Personal progress</span><span>♜ Mentor-created puzzles</span><span>♛ Export &amp; share results</span></div></div>
+      <section class="panel auth-card">
+        <h2>Who's playing?</h2>
+        <div id="profile-list" class="profile-list"></div>
+        <form id="profile-form" class="auth-form"><label>New player name<input name="displayName" required maxlength="50" autocomplete="off" placeholder="Your name"></label><button class="btn primary full">Create profile &amp; play</button></form>
+        <button id="mentor-open" class="btn secondary full">♚ Mentor mode</button>
+        <p id="auth-message" class="form-message" role="status"></p>
+      </section>
+    </section>
+
+    <section id="player-view" class="hidden">
+      <section class="hero"><div><p class="eyebrow">PLAYER ARENA</p><h1>Train your <span>tactics.</span></h1><p class="subhead">One position. One winning idea. Make every move count.</p></div><div class="hero-badge"><span>♛</span><small>SOLO<br>ARENA</small></div></section>
+      <section class="workspace">
+        <div class="board-panel panel"><div class="board-topline"><div><span class="section-kicker">CURRENT CHALLENGE</span><h2 id="puzzle-title">Loading puzzle…</h2></div><span class="difficulty" id="difficulty">—</span></div>
+          <div class="board-wrap"><div class="board-coords" id="chessboard" aria-label="Interactive chessboard"></div></div>
+          <div class="board-footer"><span id="turn-label">White to move</span><span id="move-count">0 moves</span></div><div class="feedback" id="feedback" aria-live="polite">Choose a puzzle to begin.</div>
+          <div class="board-controls"><button class="btn secondary" id="hint-button">◎ Hint</button><button class="btn secondary" id="reset-button">↺ Reset</button><button class="btn primary" id="next-button" disabled>Next puzzle →</button></div>
+        </div>
+        <aside class="side-column">
+          <section class="panel challenge-card"><div class="card-heading"><span class="section-kicker">PUZZLE DETAILS</span><span class="tiny-icon">✦</span></div><div class="theme-pill" id="theme">TACTICS</div><p id="puzzle-description">Find the strongest continuation.</p><div class="detail-row"><span>Difficulty</span><strong id="detail-difficulty">—</strong></div><div class="detail-row"><span>Source</span><strong id="source-label">—</strong></div></section>
+          <section class="panel progress-card"><div class="card-heading"><span class="section-kicker">YOUR PROGRESS</span><button class="text-button" id="refresh-stats">Refresh</button></div><div class="stat-grid"><div class="stat"><strong id="stat-solved">0</strong><span>SOLVED</span></div><div class="stat"><strong id="stat-accuracy">0%</strong><span>ACCURACY</span></div><div class="stat"><strong id="stat-attempts">0</strong><span>ATTEMPTS</span></div></div><div class="progress-track"><span id="accuracy-bar"></span></div><p class="muted-note">Saved in this browser. Use export to send your results to your mentor.</p><button class="btn secondary full" id="export-progress">⬇ Export my progress</button></section>
+          <section class="panel library-card"><div class="card-heading"><span class="section-kicker">PUZZLE LIBRARY</span><span class="count" id="puzzle-count">0 PUZZLES</span></div><label class="select-label" for="difficulty-filter">Filter by difficulty</label><select id="difficulty-filter"><option value="All">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select><button class="btn full secondary" id="random-button">↗ Random puzzle</button></section>
+        </aside>
+      </section>
+      <section class="panel history-panel"><div class="card-heading"><span class="section-kicker">RECENT ATTEMPTS</span></div><div id="player-history" class="table-wrap">No attempts yet.</div></section>
+    </section>
+
+    <section id="mentor-view" class="hidden">
+      <section class="hero"><div><p class="eyebrow">MENTOR CONTROL ROOM</p><h1>All players. <span>One arena.</span></h1><p class="subhead">Players on this device, plus any progress files you import.</p></div><div class="hero-badge"><span>♚</span><small>MENTOR<br>ACCESS</small></div></section>
+      <section class="mentor-stats" id="mentor-stats"></section>
+      <section class="mentor-grid">
+        <section class="panel mentor-panel"><div class="card-heading"><div><span class="section-kicker">PLAYER DIRECTORY</span><h2>All players</h2></div><button id="import-progress-open" class="btn primary">⬆ Import progress</button></div><div id="mentor-players" class="table-wrap">Loading players…</div></section>
+        <section class="panel mentor-panel"><div class="card-heading"><div><span class="section-kicker">PUZZLE MANAGEMENT</span><h2>Puzzle library</h2></div><div class="inline-actions"><button id="import-puzzles-open" class="btn secondary">Import JSON</button><button id="export-puzzles" class="btn secondary">⬇ Export puzzles</button><button id="add-puzzle-open" class="btn primary">+ Create puzzle</button></div></div><div id="mentor-puzzles" class="table-wrap">Loading puzzles…</div></section>
+      </section>
+      <section class="panel mentor-panel"><div class="card-heading"><div><span class="section-kicker">PLATFORM ACTIVITY</span><h2>Recent attempts</h2></div><div class="inline-actions"><button id="export-all" class="btn secondary">⬇ Export all data</button><button id="refresh-mentor" class="btn secondary">Refresh data</button></div></div><div id="mentor-activity" class="table-wrap">Loading activity…</div></section>
+      <section class="panel mentor-panel"><div class="card-heading"><div><span class="section-kicker">MENTOR SETTINGS</span><h2>Passcode</h2></div><button id="change-passcode" class="btn secondary">Change passcode</button></div><p class="muted-note">The passcode only keeps casual users out of mentor mode on this device. It is not real security — anyone can read browser storage.</p></section>
+    </section>
+  </main>
+  <footer>CHESS PUZZLE ARENA <span>•</span> V2.0 STATIC <span>•</span> PROJECT ZERO</footer>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><button id="modal-close" class="modal-close" aria-label="Close">×</button><div id="modal-content"></div></div></div>
+<script type="module" src="app.js"></script>
+</body></html>

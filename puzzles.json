@@ -1,0 +1,22 @@
+[
+  {
+    "id": "mate-001",
+    "title": "The Protected Queen",
+    "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+    "solution": ["g6g7"],
+    "difficulty": "Beginner",
+    "theme": "Checkmate in 1",
+    "explanation": "The queen gives check on the diagonal. The white king protects the queen on g7, leaving the black king with no legal escape.",
+    "source": "built-in"
+  },
+  {
+    "id": "mate-002",
+    "title": "A Queen's Finish",
+    "fen": "7k/8/5K2/6Q1/8/8/8/8 w - - 0 1",
+    "solution": ["g5g7"],
+    "difficulty": "Beginner",
+    "theme": "Checkmate in 1",
+    "explanation": "Move the queen to g7. The queen checks the king, and the white king protects the checking queen.",
+    "source": "built-in"
+  }
+]
